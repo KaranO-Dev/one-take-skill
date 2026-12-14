@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.1 (2026-12-14)
+
+### Fixed
+- New installs no longer stop at the start. HyperFrames no longer ships `hyperframes-core` and `hyperframes-animation`, and one-take still asked for them. It now needs only `hyperframes`.
+
+### Changed
+- HyperFrames runs at 0.10.43 (it was 0.8.223), the version its current skill describes. The starting template renders the same on both.
+- SKILL.md says which instructions win where HyperFrames and one-take differ, so a run still asks its questions once and then finishes the film.
+- Two build rules are written down: every tween goes on the kit's timeline, and the layout is measured once, while the timeline is built.
+
 ## 1.0.0 (2026-10-31)
 
 The first release.

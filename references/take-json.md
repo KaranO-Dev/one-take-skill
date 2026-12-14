@@ -6,7 +6,7 @@ One file holds the whole film's spec. `build.mjs`, `score.mjs`, `qa.mjs`, `repor
 {
   "title": "Tally",                   // used in the report and the meta
   "slug": "tally-launch",             // file names
-  "hyperframes": "0.8.223",           // optional. Default: HF_VERSION in scripts/lib/platforms.mjs (now 0.8.223)
+  "hyperframes": "0.10.43",           // optional. Default: HF_VERSION in scripts/lib/platforms.mjs (now 0.10.43)
   "fps": 30,
   "quality": "high",                  // draft | standard | high (run.mjs --draft overrides)
   "seed": 7,                          // every random choice in kit and score derives from it
@@ -57,7 +57,7 @@ One file holds the whole film's spec. `build.mjs`, `score.mjs`, `qa.mjs`, `repor
 
 ## The HyperFrames version
 
-Every run uses one HyperFrames version for `check`, `render` and the generated `package.json`. The default is pinned as `HF_VERSION` in `scripts/lib/platforms.mjs`, and it is 0.8.223. That is the version the kit was linted against. Set `hyperframes` in take.json to use another. The lint rules change between versions, so run a draft after changing it.
+Every run uses one HyperFrames version for `check`, `render` and the generated `package.json`. The default is pinned as `HF_VERSION` in `scripts/lib/platforms.mjs`, and it is 0.10.43. That is the version the kit was linted against. Set `hyperframes` in take.json to use another. The lint rules change between versions, so run a draft after changing it.
 
 ## Names
 

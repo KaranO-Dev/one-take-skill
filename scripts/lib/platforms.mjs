@@ -2,7 +2,7 @@
 // safe: fraction of the frame covered by platform UI on each side (keep text inside).
 
 // The HyperFrames CLI that run.mjs and the generated package.json call when take.json pins no "hyperframes" version.
-export const HF_VERSION = '0.8.223';
+export const HF_VERSION = '0.10.43';
 
 // Anything from take.json that becomes part of a path or a command (language, format id, slug, output name,
 // CLI version) must pass this: letters, digits, '.', '_' and '-', 1 to 64 characters, never '..'.

@@ -7,7 +7,16 @@ description: "Make a finished promo, launch, recap or behind-the-scenes video in
 
 Ask everything once. Then make the whole film, every format, checked, with no more questions.
 
-This skill orchestrates; HyperFrames does the rendering. It needs the HyperFrames skills (`hyperframes`, `hyperframes-core`, `hyperframes-animation`) and is better with `hyperframes-registry`, `hyperframes-keyframes`, `media-use`, `figma` and `humanizer`. If `hyperframes-core` is missing, stop and give the install line: `npx skills add heygen-com/hyperframes`.
+This skill orchestrates; HyperFrames does the rendering. It needs the `hyperframes` skill and is better with `hyperframes-cli`, `hyperframes-registry`, `media-use`, `figma` and `humanizer`. If `hyperframes` is missing, stop and give the install line: `npx skills add heygen-com/hyperframes`.
+
+**Which instructions win.** From `hyperframes`, take its Contract and the references named in Phase 4. Its work loop is for co-creation, so leave it out here:
+
+- no storylines to pick from, no `SPEC.md`, and no stop at the Studio preview: the intake answer settles the film and authorises the renders;
+- no usage note and no `hyperframes events`: one-take asks once, and that isn't one of its questions;
+- no one-scene-per-file layout: a one-take film is one `index.html` with top-level scenes, which `build.mjs` and the probe read;
+- no fixed 1920×1080 at 30 fps: `take.json` sets every format and the frame rate.
+
+Where its motion advice and `references/direction.md` differ, `direction.md` wins.
 
 `SKILL_DIR` below means this skill's folder. Scripts are plain Node (≥ 22) plus ffmpeg, with no installs.
 
@@ -39,8 +48,8 @@ Read `references/intake.md`. In one message:
    If AskUserQuestion isn't available, put the same four as numbered choices at the end of the sheet and ask for one reply.
 
 Then, without asking again:
-- Write `take.json` (schema: `references/take-json.md`). Language codes, format ids, the slug and `output.name` must match `[a-z0-9][a-z0-9._-]{0,63}` (any case, no `..`), or the run stops. Leave `hyperframes` out unless the user asks: the default version is pinned in `scripts/lib/platforms.mjs` (`HF_VERSION`, 0.8.223).
-- Write a HyperFrames `BRIEF.md` with `workflow: general-video`, `flow: automation`, `storyboard: no`. This means a later `/hyperframes` call resumes this project instead of re-interviewing.
+- Write `take.json` (schema: `references/take-json.md`). Language codes, format ids, the slug and `output.name` must match `[a-z0-9][a-z0-9._-]{0,63}` (any case, no `..`), or the run stops. Leave `hyperframes` out unless the user asks: the default version is pinned in `scripts/lib/platforms.mjs` (`HF_VERSION`, 0.10.43).
+- Write `BRIEF.md`, the same answers in words (`references/intake.md` §5), so a later session picks the film up without asking again.
 - Record the answers in BRIEF.md's body: formats, sound, captions, platform caps.
 
 ## Phase 2: sources
@@ -64,11 +73,13 @@ Read `references/direction.md` before writing anything visual. Write `STORYBOARD
 ## Phase 4: build
 
 - Copy `SKILL_DIR/templates/index.html` to `<project>/src/index.html` and rewrite its scenes from the storyboard.
-- Read `references/kit.md` (the `T.*` API) and `hyperframes-core`'s non-negotiable rules. For motion, read `hyperframes-animation` rules and blueprints. Before hand-building any named effect, search `hyperframes-registry`.
+- Read `references/kit.md` (the `T.*` API), then the Contract in `hyperframes`' SKILL.md and its `references/format.md`. For motion, `references/direction.md` here first, then `hyperframes`' `references/motion.md`, and `references/runtimes.md` for Lottie, 3D or canvas. Before hand-building any named effect, search `hyperframes-registry`.
 
 Rules that keep every format and the QA honest:
 
 - Scenes are top-level `<section class="clip scene" data-scene="id">`, never nested, never with inline `style`.
+- Every tween goes on the kit's timeline, through a `T.*` helper or `T.tl.fromTo(…)`. A bare `gsap.fromTo(…)` runs on its own clock, so it isn't in the render.
+- Measure the layout once, while the timeline is being built, never inside a tween: frames are rendered out of order, so a measurement taken at tween time drifts.
 - Size in design px through `--u` (1% of the short side). Readable text is never below `--t-min` (3.4u ≈ 37 px at 1080).
 - Keep readable text inside `.safe`, the platform UI bands for that format.
 - Re-lay out per format with `.f-tall`, `.f-wide`, `.f-square`, `.f-portrait` rules, not by scaling one layout.
@@ -87,7 +98,7 @@ node SKILL_DIR/scripts/run.mjs <project> --draft
 
 This runs, per format × language: build → probe (cues, text sizes, end-card mark from headless Chrome) → score → `hyperframes check` → draft render → encode → QA → `REPORT.md`.
 
-HyperFrames runs at the version pinned as `HF_VERSION` in `scripts/lib/platforms.mjs` (0.8.223), or at `hyperframes` from `take.json`. The first run fetches it with `npx`, and the build fetches GSAP 3.14.2 once from jsDelivr into `~/.cache/one-take/`. The GSAP file is checked against a pinned sha256 after download and each time it is read from the cache. A file that doesn't match is never used: a bad download isn't cached, and a bad cached file is deleted and the build stops. Run it again to fetch a fresh copy.
+HyperFrames runs at the version pinned as `HF_VERSION` in `scripts/lib/platforms.mjs` (0.10.43), or at `hyperframes` from `take.json`. The first run fetches it with `npx`, and the build fetches GSAP 3.14.2 once from jsDelivr into `~/.cache/one-take/`. The GSAP file is checked against a pinned sha256 after download and each time it is read from the cache. A file that doesn't match is never used: a bad download isn't cached, and a bad cached file is deleted and the build stops. Run it again to fetch a fresh copy.
 
 Then:
 - Open every `*.sheet.jpg` contact sheet and look at it.

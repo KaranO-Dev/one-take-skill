@@ -88,13 +88,11 @@ These are defaults and change often, so a user's number always wins.
 ## 5. What gets written
 
 - `take.json`: everything above, machine-readable (`take-json.md`).
-- `BRIEF.md`: HyperFrames-compatible, so `/hyperframes` resumes instead of re-asking:
+- `BRIEF.md`: the same answers in words, for whoever opens the film next. `take.json` is what the scripts read:
 
 ```markdown
 ---
-workflow: general-video
-flow: automation
-storyboard: no
+made_with: one-take
 message: <one message>
 destination: <first platform>
 aspect: <first format's WxH>

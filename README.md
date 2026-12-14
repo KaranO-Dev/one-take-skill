@@ -29,9 +29,9 @@ It runs on [HyperFrames](https://github.com/heygen-com/hyperframes), which turns
 ## Requirements
 
 - Node.js 22 or newer, and ffmpeg/ffprobe on `PATH`
-- The HyperFrames skills: `npx skills add heygen-com/hyperframes`
+- The HyperFrames skill: `npx skills add heygen-com/hyperframes`
 - Chrome for the probe: HyperFrames downloads a headless Chrome on first use (`npx hyperframes doctor`), or set `CHROME_PATH`
-- Network on the first run: `npx` fetches HyperFrames 0.8.223 and the build fetches GSAP 3.14.2. Both are cached after that.
+- Network on the first run: `npx` fetches HyperFrames 0.10.43 and the build fetches GSAP 3.14.2. Both are cached after that.
 
 There are no npm or Python packages to install.
 
@@ -62,7 +62,7 @@ The agent shows an intake sheet filled in from your repo, asks four questions (f
 ```
 videos/tally-launch/
   take.json          the whole spec (formats, scenes on a bar grid, sound, QA targets)
-  BRIEF.md           HyperFrames-compatible, so /hyperframes resumes rather than re-asks
+  BRIEF.md           the answers in words, so a later session picks the film up without asking
   STORYBOARD.md      direction and the scene table
   facts.json         numbers from git
   copy/en.json       every line of on-screen text
@@ -102,7 +102,7 @@ Before rendering, `probe.mjs` opens each build in headless Chrome, collects ever
 ## Notes
 
 - **GSAP** 3.14.2 is fetched once from jsDelivr at build time and cached in `~/.cache/one-take/`. The file is checked against a pinned sha256 after download and each time it is read from the cache. A file that doesn't match is never used: a bad download isn't cached, and a bad cached file is deleted and the build stops. Run it again to fetch a fresh copy. GSAP is used under its own licence, which is free for this use. It isn't redistributed in this repo.
-- **HyperFrames** runs at the version pinned as `HF_VERSION` in `scripts/lib/platforms.mjs` (0.8.223), for `check`, `render` and the generated `package.json`. Set `hyperframes` in `take.json` to use another.
+- **HyperFrames** runs at the version pinned as `HF_VERSION` in `scripts/lib/platforms.mjs` (0.10.43), for `check`, `render` and the generated `package.json`. Set `hyperframes` in `take.json` to use another.
 - **Names.** Languages, format ids, the slug and `output.name` must match `[a-z0-9][a-z0-9._-]{0,63}` (any case, no `..`). They become folder and file names, so a bad value stops the run before anything is rendered.
 - **Render time** depends on HyperFrames and your machine. On an Apple Silicon laptop, a 26 s film in 4:5 and 9:16 took 87 s for the whole draft run and 110 s at high quality. CSS 3D and 60 fps cost more.
 - **Platform caps and UI bands** (`scripts/lib/platforms.mjs`) are defaults. Platforms change them, and any value in `take.json` wins.
